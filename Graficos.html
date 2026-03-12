@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gráficos en Microsoft Excel 365</title>
+    <style>
+                * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #217346 0%, #2b8856 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .intro {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            text-align: justify;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .tab-button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #217346 0%, #2b8856 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .tab-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 115, 70, 0.4);
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, #185c37 0%, #1f6b42 100%);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+
+        .content-section {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .component-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #217346;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .component-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .component-card h3 {
+            color: #217346;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .component-card .icon {
+            font-size: 1.2em;
+        }
+
+        .component-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #217346;
+            color: #555;
+        }
+
+        .component-card.expanded .component-details {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 2000px; }
+        }
+
+        .component-card.expanded h3::after {
+            content: " ▼";
+            font-size: 0.8em;
+        }
+
+        .component-card:not(.expanded) h3::after {
+            content: " ▶";
+            font-size: 0.8em;
+        }
+
+        .tips-list {
+            background: #fff9e6;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #ffd700;
+            margin-top: 20px;
+        }
+
+        .tips-list h3 {
+            color: #e69500;
+            margin-bottom: 15px;
+        }
+
+        .tips-list li {
+            margin-left: 20px;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        footer {
+            background: white;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #217346;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(33, 115, 70, 0.3);
+        }
+
+        .warning-box {
+            background: #fff0f0;
+            border-left: 6px solid #c0392b;
+            color: #7b1d14;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .info-box {
+            background: #eef6ff;
+            border-left: 6px solid #2a6fd6;
+            color: #1b3f73;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .success-box {
+            background: #f0fff4;
+            border-left: 6px solid #217346;
+            color: #1a4731;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .example-inline {
+            display: inline-block;
+            background: #1b3f73;
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-family: Consolas, monospace;
+            margin: 2px 0;
+        }
+
+        .priority-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 12px;
+            margin-bottom: 8px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .priority-num {
+            background: #217346;
+            color: white;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 4px;
+            border-radius: 50%;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-right: 10px;
+        }
+
+        th {
+            text-align: center;
+            padding: 8px;
+            border: 1px solid #217346;
+        }
+
+        td {
+            padding: 8px;
+            border: 1px solid #217346;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .chart-type-card {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border: 2px solid #217346;
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .chart-type-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(33,115,70,0.25);
+        }
+
+        .chart-type-card .chart-icon {
+            font-size: 2.5em;
+            margin-bottom: 8px;
+        }
+
+        .chart-type-card h4 {
+            color: #185c37;
+            font-size: 1.1em;
+            margin-bottom: 6px;
+        }
+
+        .chart-type-card p {
+            font-size: 0.88em;
+            color: #444;
+        }
+
+        .step-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background: #f0fff4;
+            border-left: 4px solid #217346;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin: 10px 0;
+        }
+
+        .step-num {
+            background: #217346;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .shortcut-badge {
+            display: inline-block;
+            background: #1b3f73;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: Consolas, monospace;
+            font-size: 0.92em;
+            margin: 3px 4px;
+        }
+
+        code {
+            background: #e8f5e9;
+            color: #185c37;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+        }
+
+        ul.sub-item {
+            margin-left: 20px;
+            margin-top: 8px;
+        }
+
+        ul.sub-item li {
+            margin-bottom: 6px;
+        }
+
+        .elemento-grafico {
+            background: #fff;
+            border: 1px solid #c3cfe2;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 8px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .elemento-grafico .elem-icon {
+            font-size: 1.5em;
+            flex-shrink: 0;
+        }
+
+        .elemento-grafico h4 {
+            color: #217346;
+            margin-bottom: 2px;
+        }
+		
+		.contenedor {
+			display: flex;
+			justify-content:center; /* centra horizontalmente */
+			gap: 20px;          /* espacio entre figuras */
+		}
+
+		figure {
+			text-align: center;
+		}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Microsoft Excel 365 - Funciones y Herramientas Esenciales</h1>
+            <h1>📈 GRÁFICOS</h1>
+        </header>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Buscar en la guía...">
+        </div>
+        
+        <div class="intro">
+            <h2><span class="icon">📈</span> Introducción</h2>			
+            <p>Los gráficos en Excel 365 convierten datos numéricos en representaciones visuales que facilitan la comprensión de tendencias, comparaciones, distribuciones y relaciones entre variables.</p>
+            <p>Esta guía cubre los tipos de gráficos más utilizados, cómo crearlos correctamente, personalizarlos y las mejores prácticas para comunicar información de forma efectiva y profesional.</p>
+        </div>
+        
+        <div class="nav-tabs">
+			<button class="tab-button active" onclick="showTab('conceptos')">📖 Conceptos</button>         
+			<button class="tab-button" onclick="showTab('tipos')">📊 Tipos de Gráficos</button>
+			<button class="tab-button active" onclick="showTab('graficar')">📥 Crear un Gráfico</button>
+			<button class="tab-button" onclick="showTab('elementos')">🧩 Elementos del Gráfico</button>
+			<button class="tab-button" onclick="showTab('personalizar')">🎨 Personalización</button>
+        </div>
+		
+		
+		
+		 <!-- SECCIÓN 0: CONCEPTOS -->
+        <div id="conceptos" class="content-section active">
+            <h2>Conceptos básicos de los gráficos</h2>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">📖</span> ¿Qué es un gráfico en Excel?</h3>
+                <div class="component-details">
+                    <p>Un gráfico en Excel es una <strong>representación visual de datos numéricos</strong> que facilita la comprensión, comparación y análisis de información de forma inmediata.</p>
+                    <p style="margin-top:10px;">En lugar de leer filas y columnas de números, un gráfico permite <strong>ver patrones, tendencias y relaciones</strong> entre los datos de un vistazo.</p>
+                    <div class="info-box">
+                        💡 Un buen gráfico comunica en segundos lo que una tabla de datos tardaría minutos en transmitir.
+                    </div>
+                    <p style="margin-top:10px;">Los gráficos en Excel son <strong>dinámicos</strong>: cuando los datos de origen cambian, el gráfico se actualiza automáticamente sin necesidad de rehacerlo.</p>
+                </div>
+            </div>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🎯</span> ¿Para qué sirven los gráficos?</h3>
+                <div class="component-details">
+                    <p>Los gráficos tienen múltiples propósitos dentro del análisis de datos:</p>
+                    <div class="priority-item">
+                        <div class="priority-num">1</div>
+                        <div><strong>Identificar tendencias y patrones</strong><br>Ver si los valores suben, bajan o se mantienen estables a lo largo del tiempo.</div>
+                    </div>
+                    <div class="priority-item">
+                        <div class="priority-num">2</div>
+                        <div><strong>Comparar valores entre categorías</strong><br>Contrastar fácilmente ventas por región, resultados por producto, rendimiento por persona, etc.</div>
+                    </div>
+                    <div class="priority-item">
+                        <div class="priority-num">3</div>
+                        <div><strong>Mostrar proporciones y distribuciones</strong><br>Ver qué parte representa cada elemento dentro de un total.</div>
+                    </div>
+                    <div class="priority-item">
+                        <div class="priority-num">4</div>
+                        <div><strong>Comunicar información visualmente</strong><br>Presentar resultados de forma clara en reportes, presentaciones y dashboards.</div>
+                    </div>
+                    <div class="priority-item">
+                        <div class="priority-num">5</div>
+                        <div><strong>Apoyar la toma de decisiones</strong><br>Detectar anomalías, oportunidades o problemas que en una tabla de números pasarían desapercibidos.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🗺️</span> Anatomía básica de un gráfico</h3>
+                <div class="component-details">
+                    <p>Todo gráfico en Excel está compuesto por los mismos elementos fundamentales:</p>
+                    <div class="elemento-grafico">
+                        <div class="elem-icon">🖼️</div>
+                        <div><h4>Área del gráfico</h4><p>El contenedor general que engloba todos los elementos del gráfico.</p></div>
+                    </div>
+                    <div class="elemento-grafico">
+                        <div class="elem-icon">📊</div>
+                        <div><h4>Series de datos</h4><p>Los conjuntos de valores representados visualmente (barras, líneas, sectores, etc.). Cada serie proviene de una fila o columna de datos.</p></div>
+                    </div>
+                    <div class="elemento-grafico">
+                        <div class="elem-icon">📐</div>
+                        <div><h4>Ejes</h4><p>El eje horizontal (X) suele mostrar categorías o tiempo; el eje vertical (Y) muestra los valores numéricos.</p></div>
+                    </div>
+                    <div class="elemento-grafico">
+                        <div class="elem-icon">🏷️</div>
+                        <div><h4>Leyenda</h4><p>Identifica cada serie de datos mediante colores o patrones.</p></div>
+                    </div>
+                    <div class="elemento-grafico">
+                        <div class="elem-icon">📌</div>
+                        <div><h4>Título</h4><p>Describe el contenido del gráfico. Puede vincularse directamente a una celda.</p></div>
+                    </div>
+                    <div class="info-box" style="margin-top:12px;">
+                        📚 La pestaña <strong>Elementos del Gráfico</strong> de esta guía explica cada componente en detalle.
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🤔</span> ¿Cuándo usar un gráfico?</h3>
+                <div class="component-details">
+                    <p>No siempre es necesario un gráfico. Úsalo cuando:</p>
+                    <ul class="sub-item">
+                        <li>Quieres mostrar una <strong>tendencia</strong> a lo largo del tiempo.</li>
+                        <li>Necesitas <strong>comparar</strong> varios elementos entre sí.</li>
+                        <li>Deseas mostrar la <strong>proporción</strong> de cada parte respecto a un total.</li>
+                        <li>Tu audiencia no es experta en números y necesita una <strong>visualización clara</strong>.</li>
+                        <li>Estás preparando un <strong>reporte o presentación</strong> ejecutiva.</li>
+                    </ul>
+                    <p style="margin-top:12px;">Considera <strong>no usar un gráfico</strong> cuando:</p>
+                    <ul class="sub-item">
+                        <li>Solo tienes uno o dos valores: basta con mencionarlos en texto.</li>
+                        <li>Los datos exactos son más importantes que la tendencia visual.</li>
+                        <li>El gráfico no agrega información nueva respecto a la tabla.</li>
+                    </ul>
+                    <div class="success-box">
+                        ✅ <strong>Regla de oro:</strong> Si el gráfico no hace la información más clara que la tabla, no lo uses.
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🔗</span> Relación entre datos y gráfico</h3>
+                <div class="component-details">
+                    <p>Excel lee los datos de origen para construir el gráfico de la siguiente manera:</p>
+                    <div class="priority-item">
+                        <div class="priority-num">★</div>
+                        <div><strong>Filas vs. columnas como series</strong><br>Por defecto, Excel interpreta cada columna como una serie de datos. Puedes cambiarlo con el botón <em>Cambiar fila/columna</em> en la pestaña Diseño de gráfico.</div>
+                    </div>
+                    <div class="priority-item">
+                        <div class="priority-num">★</div>
+                        <div><strong>Encabezados</strong><br>La primera fila y/o columna se usan automáticamente como etiquetas de ejes y leyenda. Por eso es importante incluirlos en la selección.</div>
+                    </div>
+                    <div class="priority-item">
+                        <div class="priority-num">★</div>
+                        <div><strong>Rango de datos</strong><br>El gráfico queda vinculado al rango seleccionado. Si modificas los datos, el gráfico se actualiza de inmediato.</div>
+                    </div>
+                    <div class="warning-box">
+                        ⚠️ Si el rango de datos tiene <strong>celdas vacías o combinadas</strong>, el gráfico puede interpretar incorrectamente la estructura de los datos.
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🔢</span> Tipos de datos que acepta un gráfico</h3>
+                <div class="component-details">
+                    <table>
+                        <tr style="background:#e8f5e9;">
+                            <th>Tipo de dato</th>
+                            <th>Uso en el gráfico</th>
+                            <th>Consideraciones</th>
+                        </tr>
+                        <tr><td><strong>Números</strong></td><td>Valores en el eje Y (series de datos)</td><td>Deben estar en formato numérico, no texto</td></tr>
+                        <tr><td><strong>Fechas</strong></td><td>Eje X como escala de tiempo</td><td>Excel las reconoce automáticamente como eje de tiempo</td></tr>
+                        <tr><td><strong>Texto</strong></td><td>Etiquetas de categorías en el eje X</td><td>No se pueden graficar como valores numéricos</td></tr>
+                        <tr><td><strong>Celdas vacías</strong></td><td>Se omiten o se muestran como cero</td><td>Configurable en Seleccionar datos → Celdas ocultas y vacías</td></tr>
+                        <tr><td><strong>Errores (#¡DIV/0!, etc.)</strong></td><td>Se omiten del gráfico</td><td>Pueden generar huecos o barras faltantes</td></tr>
+                    </table>
+                    <div class="warning-box" style="margin-top:12px;">
+                        ⚠️ <strong>Problema frecuente:</strong> Si los números están almacenados como texto (alineados a la izquierda en la celda), Excel no los graficará correctamente. Conviértelos a número primero.
+                    </div>
+                </div>
+            </div>
+
+        </div>		       
+		
+		<!-- SECCIÓN 2: TIPOS DE GRÁFICOS -->
+        <div id="tipos" class="content-section">
+            <h2>Tipos de gráficos en Excel 365</h2>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">📊</span> Gráficos de columnas y barras</h3>
+                <div class="component-details">
+                    <p><strong>Ideal para:</strong> Comparar categorías entre sí o mostrar cambios a lo largo del tiempo.</p>
+                    <table>
+                        <tr style="background:#e8f5e9;">
+                            <th>Subtipo</th>
+                            <th>Descripción</th>
+                            <th>Cuándo usarlo</th>
+                        </tr>
+                        <tr><td>Columnas agrupadas</td><td>Barras verticales lado a lado</td><td>Comparar varias categorías</td></tr>
+                        <tr><td>Columnas apiladas</td><td>Barras verticales acumuladas</td><td>Ver parte y total al mismo tiempo</td></tr>
+                        <tr><td>Barras horizontales</td><td>Igual que columnas pero horizontal</td><td>Etiquetas largas o muchas categorías</td></tr>
+                    </table>
+                    <div class="info-box">
+                        📌 Las <strong>columnas</strong> son verticales; las <strong>barras</strong> son horizontales. Ambas sirven para comparar, pero las barras son preferibles cuando los nombres de categorías son largos.
+                    </div>
+					
+					<div class="contenedor">
+						<figure>
+							<img src="images/graficoColumnas.png" alt="Gráfico de Columnas" class="component-image" 
+							title="Gráfico de Columnas" style="display: block; margin: 0 auto;  margin-top: 15px;">
+							<figcaption>Gráfico de Columnas</figcaption>
+						</figure>
+					
+						<figure>
+							<img src="images/graficoBarras.png" alt="Gráfico de Barras" class="component-image" 
+							title="Gráfico de Barras" style="display: block; margin: 0 auto;  margin-top: 15px;">
+							<figcaption>Gráfico de Barras</figcaption>
+						</figure>
+					</div>					
+					
+                </div>
+            </div>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">📈</span> Gráficos de líneas</h3>
+                <div class="component-details">
+                    <p><strong>Ideal para:</strong> Mostrar tendencias a lo largo del tiempo o datos continuos.</p>
+                    <ul class="sub-item">
+                        <li><strong>Línea simple:</strong> Evolución de una sola variable.</li>
+                        <li><strong>Líneas múltiples:</strong> Comparar tendencias de varias series.</li>
+                        <li><strong>Línea con marcadores:</strong> Destaca cada punto de datos individualmente.</li>
+                        <li><strong>Área:</strong> Similar a línea, pero rellena el área bajo la curva para enfatizar volumen acumulado.</li>
+                    </ul>
+                    <div class="success-box">
+                        ✅ Úsalo cuando el eje horizontal represente tiempo (meses, años, trimestres) y quieras ver la evolución de valores.
+                    </div>
+					<figure>
+							<img src="images/graficoLineas.png" alt="Gráfico de Líneas" class="component-image" 
+							title="Gráfico de Líneas" style="display: block; margin: 0 auto;  margin-top: 15px;">
+							<figcaption>Gráfico de Líneas</figcaption>
+					</figure>
+                </div>
+            </div>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🏔️</span> Gráfico de área</h3>
+                <div class="component-details">
+                    <p><strong>Ideal para:</strong> Mostrar la magnitud del cambio a lo largo del tiempo y resaltar el volumen total acumulado de una o varias series.</p>
+                    <p>Es similar al gráfico de líneas, pero el espacio entre la línea y el eje se rellena con color, lo que enfatiza visualmente la cantidad acumulada.</p>
+                    <table>
+                        <tr style="background:#e8f5e9;">
+                            <th>Subtipo</th>
+                            <th>Descripción</th>
+                            <th>Cuándo usarlo</th>
+                        </tr>
+                        <tr><td>Área 2D</td><td>Rellena el área bajo cada serie</td><td>Ver evolución y volumen de una variable</td></tr>
+                        <tr><td>Área apilada</td><td>Acumula las series una sobre otra</td><td>Ver contribución de cada parte al total</td></tr>
+                        <tr><td>Área 100% apilada</td><td>Cada serie ocupa un porcentaje del total</td><td>Comparar proporciones en el tiempo</td></tr>
+                        <tr><td>Área 3D</td><td>Efecto tridimensional en el relleno</td><td>Uso estético; puede dificultar la lectura</td></tr>
+                    </table>
+                    <div class="warning-box">
+                        ⚠️ <strong>Precaución con el área apilada:</strong> Si una serie tiene valores muy grandes, puede ocultar visualmente a las series más pequeñas debajo de ella.
+                    </div>
+                    <div class="success-box">
+                        ✅ Úsalo cuando quieras mostrar <strong>tendencia + volumen</strong> al mismo tiempo, por ejemplo, la evolución de ventas totales por producto a lo largo de los meses.
+                    </div>
+					<figure>
+							<img src="images/graficoArea.png" alt="Gráfico de Área" class="component-image" 
+							title="Gráfico de Área" style="display: block; margin: 0 auto;  margin-top: 15px;">
+							<figcaption>Gráfico de Área</figcaption>
+					</figure>
+                </div>
+            </div>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🥧</span> Gráfico circular (pastel)</h3>
+                <div class="component-details">
+                    <p><strong>Ideal para:</strong> Mostrar proporciones o porcentajes de un todo.</p>
+                    <ul class="sub-item">
+                        <li>Solo funciona con <strong>una serie de datos</strong>.</li>
+                        <li>Los sectores deben sumar el 100%.</li>
+                        <li>Evítalo si tienes más de 5-6 categorías (se vuelve difícil de leer).</li>
+                    </ul>
+                    <table>
+                        <tr style="background:#e8f5e9;">
+                            <th>Subtipo</th>
+                            <th>Descripción</th>
+                        </tr>
+                        <tr><td>Circular 2D</td><td>El más común y limpio</td></tr>
+                        <tr><td>Circular 3D</td><td>Efecto visual, pero puede distorsionar proporciones</td></tr>
+                        <tr><td>Anillo (dona)</td><td>Similar al circular, pero permite varias series</td></tr>
+                    </table>
+                    <div class="warning-box">
+                        ⚠️ <strong>Evita el gráfico 3D</strong> ya que puede hacer que los sectores más cercanos parezcan más grandes de lo que son.
+                    </div>
+					<div class="contenedor">
+						<figure>
+							<img src="images/graficoCircular.png" alt="Gráfico Circular" class="component-image" 
+							title="Gráfico Circular" style="display: block; margin: 0 auto;  margin-top: 15px;">
+							<figcaption>Gráfico Circular</figcaption>
+						</figure>
+					
+						<figure>
+							<img src="images/graficoAnillos.png" alt="Gráfico de Anillos" class="component-image" 
+							title="Gráfico de Anillos" style="display: block; margin: 0 auto;  margin-top: 15px;">
+							<figcaption>Gráfico de Anillos</figcaption>
+						</figure>
+					</div>
+                </div>
+            </div>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🔵</span> Gráfico de dispersión (XY)</h3>
+                <div class="component-details">
+                    <p><strong>Ideal para:</strong> Analizar la relación o correlación entre dos variables numéricas.</p>
+                    <ul class="sub-item">
+                        <li>Requiere dos columnas de datos numéricos: una para el eje X y otra para el eje Y.</li>
+                        <li>Útil en análisis científico, estadístico y financiero.</li>
+                        <li>Permite agregar <strong>línea de tendencia</strong> para ver la correlación.</li>
+                    </ul>
+                    <div class="info-box">
+                        💡 <strong>Diferencia clave:</strong> A diferencia del gráfico de líneas, en la dispersión ambos ejes son numéricos. Es el gráfico ideal para datos científicos o de investigación.
+                    </div>
+					<figure>
+							<img src="images/graficoDispersion.png" alt="Gráfico de Dispersión" class="component-image" 
+							title="Gráfico de Dispersión" style="display: block; margin: 0 auto;  margin-top: 15px;">
+							<figcaption>Gráfico de Dispersión</figcaption>
+					</figure>
+                </div>
+            </div>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🌊</span> Otros tipos especiales</h3>
+                <div class="component-details">
+                    <p>Excel 365 incluye tipos de gráficos especializados para casos específicos:</p>
+                    <div class="chart-grid">
+                        <div class="chart-type-card">
+                            <div class="chart-icon">💧</div>
+                            <h4>Cascada</h4>
+                            <p>Variaciones positivas y negativas acumuladas. Muy usado en finanzas.</p>
+                        </div>
+                        <div class="chart-type-card">
+                            <div class="chart-icon">🔽</div>
+                            <h4>Embudo</h4>
+                            <p>Procesos con etapas decrecientes, como embudos de ventas.</p>
+                        </div>
+                        <div class="chart-type-card">
+                            <div class="chart-icon">🗺️</div>
+                            <h4>Mapa</h4>
+                            <p>Datos geográficos por región o país. Requiere datos de ubicación.</p>
+                        </div>
+                        <div class="chart-type-card">
+                            <div class="chart-icon">🌳</div>
+                            <h4>Rectángulos</h4>
+                            <p>Muestra jerarquías y proporciones mediante rectángulos anidados.</p>
+                        </div>
+                        <div class="chart-type-card">
+                            <div class="chart-icon">☀️</div>
+                            <h4>Proyección solar</h4>
+                            <p>Datos jerárquicos en anillos concéntricos.</p>
+                        </div>
+                        <div class="chart-type-card">
+                            <div class="chart-icon">📦</div>
+                            <h4>Histograma / Cajas y bigotes</h4>
+                            <p>Distribución estadística y análisis de variabilidad.</p>
+                        </div>
+                        <div class="chart-type-card">
+                            <div class="chart-icon">📉</div>
+                            <h4>Cotizaciones</h4>
+                            <p>Muestra apertura, cierre, máximo y mínimo de valores bursátiles o financieros.</p>
+                        </div>
+                        <div class="chart-type-card">
+                            <div class="chart-icon">🏔️</div>
+                            <h4>Superficie</h4>
+                            <p>Representa datos en tres dimensiones (X, Y, Z). Ideal para encontrar combinaciones óptimas entre variables.</p>
+                        </div>
+                        <div class="chart-type-card">
+                            <div class="chart-icon">🕸️</div>
+                            <h4>Radial (Araña)</h4>
+                            <p>Compara múltiples variables en ejes que parten de un centro común. Útil para perfiles y evaluaciones.</p>
+                        </div>
+                    </div>
+                    <div class="component-card" style="margin-top: 18px; cursor: default;">
+                        <h3 style="font-size:1.1em;">🔗 Gráfico combinado</h3>
+                        <p>Combina dos tipos de gráficos en uno, por ejemplo columnas + línea. Ideal cuando se comparan valores de magnitudes muy diferentes, como ventas (columnas) y porcentaje de crecimiento (línea).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+		
+		<!-- SECCIÓN 3: GRAFICAR -->		
+        <div id="graficar" class="content-section">
+            <h2>Cómo insertar un gráfico</h2>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🖱️</span> Método estándar (cinta de opciones)</h3>
+                <div class="component-details">
+                    <p>Es el método más común y completo para insertar cualquier tipo de gráfico:</p>
+                    <div class="step-box">
+                        <div class="step-num">1</div>
+                        <div>
+							<strong>Selecciona los datos</strong> 
+							<p>
+								Marca las celdas que contienen los datos que quieres graficar, incluyendo los encabezados si los tienes.
+							</p>
+						</div>
+                    </div>
+                    <div class="step-box">
+                        <div class="step-num">2</div>
+                        <div>
+							<strong>Inserta el gráfico</strong>  
+							<p>
+								En la cinta superior, ve a: Insertar -> Gráficos (Grupo). Ahí encontrarás los tipos de gráficos más comunes.
+							</p>
+						</div>
+                    </div>
+                    <div class="step-box">
+                        <div class="step-num">3</div>
+                        <strong>Elige el tipo</strong>  
+						<div>							
+							<p>
+								Tienes dos opciones:
+							</p>
+							<ul>
+								<li>
+									<strong>Selección manual: </strong>Si ya sabes lo que quieres, haz clic en el tipo que deseas.
+								</li>
+								<li>
+									<strong>Gráficos recomendados: </strong>Es la opción inteligente. Excel analiza tus datos y te sugiere
+									cuál tipo de gráfico se ve mejor.
+								</li>
+							</ul>
+						</div>
+                    </div>
+                    <div class="step-box">
+                        <div class="step-num">4</div>
+                        <div>Excel inserta el gráfico automáticamente en la hoja activa. Puedes moverlo y redimensionarlo libremente.</div>
+                    </div>
+                    <div class="info-box">
+                        💡 <strong>Consejo 1:</strong> Incluye siempre los encabezados en la selección. Excel los usará automáticamente como etiquetas de ejes y leyenda.
+                    </div>
+					<div class="info-box">
+                        💡 <strong>Consejo 2:</strong> Si los datos están en tabla de Excel → el gráfico se actualizará automáticamente al agregar filas.
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">⚡</span> Métodos rápidos</h3>
+                <div class="component-details">
+                    <p>Excel ofrece atajos para insertar gráficos más rápidamente:</p>
+                    <div class="priority-item">
+                        <div class="priority-num">★</div>
+                        <div>
+                            <strong>Alt + F1</strong><br>
+                            Inserta un gráfico de columnas (el predeterminado) directamente en la hoja con los datos seleccionados.
+                        </div>
+                    </div>
+                    <div class="priority-item">
+                        <div class="priority-num">★</div>
+                        <div>
+                            <strong>F11</strong><br>
+                            Crea un gráfico en una hoja de gráfico separada (no incrustado en la hoja de datos).
+                        </div>
+                    </div>                    
+                    <div class="info-box">
+                        🔑 <strong>Atajo clave:</strong> <span class="shortcut-badge">Alt + F1</span> para gráfico incrustado | <span class="shortcut-badge">F11</span> para gráfico en hoja propia
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">📌</span> Buenas prácticas antes de graficar</h3>
+                <div class="component-details">
+                    <p>Para obtener mejores resultados al crear gráficos, sigue estas recomendaciones:</p>
+                    <ul class="sub-item">
+                        <li>Organiza tus datos en formato de <strong>tabla rectangular</strong> con encabezados claros en la primera fila o columna.</li>
+                        <li>Evita celdas vacías o combinadas dentro del rango de datos.</li>
+                        <li>Usa <strong>formato de tabla</strong> (Ctrl + T) para que el gráfico se actualice automáticamente al agregar filas.</li>
+                        <li>Asegúrate de que los datos numéricos <strong>no estén guardados como texto</strong> (aparecerán alineados a la izquierda si lo están).</li>
+                    </ul>
+                    <div class="warning-box">
+                        ⚠️ <strong>Importante:</strong> Si los valores de tu gráfico parecen incorrectos, verifica que los números no estén almacenados como texto.
+                    </div>
+                </div>
+            </div>
+        </div>
+				
+		
+		<!-- SECCIÓN 4: ELEMENTOS -->
+		<div id="elementos" class="content-section">
+            <h2>Elementos de un gráfico</h2>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🏷️</span> Título y etiquetas</h3>
+                <div class="component-details">
+                    <div class="elemento-grafico">
+                        <div class="elem-icon">📌</div>
+                        <div>
+                            <h4>Título del gráfico</h4>
+                            <p>Descripción principal del gráfico. Puede vincularse a una celda escribiendo <code>=Hoja1!A1</code> en la barra de fórmulas al seleccionar el título.</p>
+                        </div>
+                    </div>
+                    <div class="elemento-grafico">
+                        <div class="elem-icon">🔤</div>
+                        <div>
+                            <h4>Títulos de ejes</h4>
+                            <p>Etiquetas descriptivas del eje horizontal (X) y vertical (Y). Ayudan a identificar qué representa cada eje.</p>
+                        </div>
+                    </div>
+                    <div class="elemento-grafico">
+                        <div class="elem-icon">🔢</div>
+                        <div>
+                            <h4>Etiquetas de datos</h4>
+                            <p>Muestran el valor exacto sobre cada punto, barra o segmento. Pueden mostrar el valor, el porcentaje, el nombre de la categoría o una combinación.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">📏</span> Ejes y cuadrícula</h3>
+                <div class="component-details">
+                    <div class="elemento-grafico">
+                        <div class="elem-icon">📐</div>
+                        <div>
+                            <h4>Eje horizontal (X) — Categorías</h4>
+                            <p>Muestra las categorías o el tiempo. Se puede cambiar el tipo, la escala y el formato de los valores.</p>
+                        </div>
+                    </div>
+                    <div class="elemento-grafico">
+                        <div class="elem-icon">📐</div>
+                        <div>
+                            <h4>Eje vertical (Y) — Valores</h4>
+                            <p>Muestra la escala numérica. Puedes ajustar los valores mínimo, máximo e intervalos para mejorar la legibilidad.</p>
+                        </div>
+                    </div>
+                    <div class="elemento-grafico">
+                        <div class="elem-icon">📊</div>
+                        <div>
+                            <h4>Líneas de cuadrícula</h4>
+                            <p>Facilitan la lectura de valores. Pueden ser principales (cada valor de eje) o secundarias (intervalos más pequeños). Se pueden activar o desactivar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🎨</span> Leyenda y área de trazado</h3>
+                <div class="component-details">
+                    <div class="elemento-grafico">
+                        <div class="elem-icon">🏷️</div>
+                        <div>
+                            <h4>Leyenda</h4>
+                            <p>Identifica cada serie de datos mediante un color o patrón. Puede colocarse arriba, abajo, izquierda, derecha o dentro del gráfico.</p>
+                        </div>
+                    </div>
+                    <div class="elemento-grafico">
+                        <div class="elem-icon">🖼️</div>
+                        <div>
+                            <h4>Área de trazado</h4>
+                            <p>Es la zona interior del gráfico donde se representan los datos. Se puede personalizar su color de fondo, borde y efectos.</p>
+                        </div>
+                    </div>
+                    <div class="elemento-grafico">
+                        <div class="elem-icon">📋</div>
+                        <div>
+                            <h4>Tabla de datos</h4>
+                            <p>Muestra una tabla con los valores de origen debajo del gráfico. Útil cuando se imprime o comparte el gráfico sin la hoja de datos.</p>
+                        </div>
+                    </div>
+                    <div class="info-box" style="margin-top:15px;">
+                        💡 Para agregar o quitar elementos rápidamente, selecciona el gráfico y haz clic en el botón <strong>➕</strong> que aparece a la derecha del gráfico.
+                    </div>
+                </div>
+            </div>
+        </div>
+		
+		<!-- SECCIÓN 5: PERSONALIZACIÓN -->
+        <div id="personalizar" class="content-section">
+            <h2>Personalización del gráfico</h2>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🖥️</span> Pestañas contextuales</h3>
+                <div class="component-details">
+                    <p>Al seleccionar un gráfico, aparecen herramientas adicionales en la cinta de opciones:</p>
+                    <div class="priority-item">
+                        <div class="priority-num">1</div>
+                        <div>
+                            🖌 <strong>Diseño de gráfico</strong><br>
+                            Permite cambiar el tipo de gráfico, los datos de origen, el estilo visual, los colores y la plantilla completa del gráfico.
+							
+							<table>
+								<tr style="background:#e8f5e9;">
+									<th>Grupo de Herramientas</th>
+									<th>¿Para qué sirve?</th>
+									
+								</tr>
+								<tr>
+									<td>
+										Agregar elemento de gráfico
+									</td>
+									<td>
+										Es la más importante. Aquí pones títulos de ejes, etiquetas de datos (los números sobre las barras), 
+										líneas de cuadrícula y la leyenda.
+									</td>
+								</tr>
+								<tr>
+									<td>
+										Diseño rápido
+									</td>
+									<td>
+										Si no quieres configurar uno por uno, aquí hay plantillas que combinan títulos y leyendas de forma automática.
+									</td>
+								</tr>
+								<tr>
+									<td>
+										Cambiar colores
+									</td>
+									<td>
+										Te da paletas predefinidas para que el gráfico se vea profesional sin que tengas que elegir cada color a mano.
+									</td>
+								</tr>
+								<tr>
+									<td>
+										Estilos de diseño
+									</td>
+									<td>
+										Es como aplicar un "filtro de Instagram" a tu gráfico. Puedes ponerle fondos oscuros, relieves o transparencias con un clic.
+									</td>
+								</tr>								
+								<tr>
+									<td>
+										Cambiar fila/columna
+									</td>
+									<td>
+										Intercambia la forma en que Excel usa filas y columnas como series o categorías.
+									</td>
+								</tr>
+								<tr>
+									<td>
+										Seleccionar datos
+									</td>
+									<td>
+										Vital: Si te equivocaste de rango o quieres añadir una nueva columna de datos, aquí es donde lo corriges.
+									</td>
+								</tr>
+								<tr>
+									<td>
+										Cambiar tipo de gráfico
+									</td>
+									<td>
+										¿Te arrepentiste de las barras y quieres líneas? Aquí haces el cambio sin perder la configuración.
+									</td>
+								</tr>
+								<tr>
+									<td>
+										Mover gráfico
+									</td>
+									<td>
+										Cambia el gráfico de lugar a otra hoja o lo pone en una hoja exclusiva.
+									</td>
+								</tr>										
+							</table>
+                        </div>
+                    </div>
+                    <div class="priority-item">
+                        <div class="priority-num">2</div>
+                        <div>
+                            📐 <strong>Formato</strong><br>
+                            Ajusta el tamaño exacto, posición, bordes, rellenos y efectos visuales (sombra, bisel, resplandor) de cada elemento individual.
+							
+							<table>
+								<tr style="background:#e8f5e9;">
+									<th>Grupo de Herramientas</th>
+									<th>¿Para qué sirve?</th>
+									
+								</tr>
+								<tr>
+									<td>
+										Selección actual
+									</td>
+									<td>
+										<p>Permite seleccionar con precisión cualquier elemento del gráfico desde un menú desplegable:</p>
+										<ul class="sub-item">
+											<li>Área del gráfico</li>
+											<li>Área de trazado</li>
+											<li>Eje horizontal / vertical</li>
+											<li>Series de datos</li>
+											<li>Leyenda, título, etiquetas de datos, etc.</li>
+										</ul>
+									</td>
+								</tr>
+								<tr>
+									<td>
+										Insertar formas
+									</td>
+									<td>
+										<p>Permite agregar formas geométricas directamente <strong>sobre el gráfico</strong> para resaltar o anotar partes específicas:</p>
+										<ul class="sub-item">
+											<li><strong>Líneas y flechas:</strong> Para señalar puntos de interés o tendencias.</li>
+											<li><strong>Rectángulos y elipses:</strong> Para enmarcar o destacar zonas del gráfico.</li>
+											<li><strong>Globos de texto:</strong> Para agregar anotaciones o comentarios visuales.</li>
+											<li><strong>Estrellas y cintas:</strong> Para resaltar logros o datos destacados.</li>
+										</ul>
+									</td>
+								</tr>
+								<tr>
+									<td>
+										Estilos de forma
+									</td>
+									<td>
+										<p>Aplica estilos visuales al elemento seleccionado del gráfico. Contiene cuatro controles:</p>
+										<ul class="sub-item">
+											<li><strong>Estilos de forma:</strong> Combinaciones predefinidas de relleno, contorno y efectos. Con solo un clic se aplica un estilo completo al elemento seleccionado.</li>
+											<li><strong>Relleno de forma:</strong> Color sólido, degradado, textura, imagen o sin relleno. Se aplica al interior del elemento seleccionado (barra, área, forma, etc.).</li>
+											<li><strong>Contorno de forma:</strong> Color, grosor y tipo de línea (continua, punteada, discontinua) del borde del elemento seleccionado.</li>
+											<li><strong>Efectos de forma:</strong> Sombra, reflexión, resplandor, bordes suaves, bisel y rotación 3D. Añaden profundidad y dimensión visual al elemento.</li>
+										</ul>
+									</td>
+								</tr>
+								<tr>
+									<td>
+										Estilos de WordArt
+									</td>
+									<td>
+										<p>Se aplica al <strong>texto</strong> dentro del gráfico: títulos, etiquetas de datos, texto de ejes y leyenda. Contiene cuatro controles:</p>
+										<ul class="sub-item">
+											<li><strong>Estilos de WordArt:</strong> Combinaciones predefinidas de relleno y contorno de texto con efectos visuales llamativos.</li>
+											<li><strong>Relleno de texto:</strong> Color del interior de las letras. Puede ser sólido, degradado o con textura.</li>
+											<li><strong>Contorno de texto:</strong> Color y grosor del borde exterior de cada letra.</li>
+											<li><strong>Efectos de texto:</strong> Sombra, reflexión, resplandor, bordes suaves, bisel y rotación 3D. Añaden profundidad y dimensión visual al elemento.</li>
+										</ul>
+									</td>
+								</tr>								
+								<tr>
+									<td>
+										Accesibilidad
+									</td>
+									<td>
+										<p>Permite hacer el gráfico accesible para personas que usan <strong>lectores de pantalla</strong> (tecnología de asistencia para personas con discapacidad visual):</p>
+										<ul class="sub-item">
+											<li><strong>Texto alternativo:</strong> Abre un panel lateral donde puedes escribir un <strong>título</strong> y una <strong>descripción</strong> del gráfico. El lector de pantalla leerá este texto en lugar de intentar interpretar el gráfico visualmente.</li>
+											<li><strong>Marcar como decorativo:</strong> Si el gráfico es puramente visual y no aporta información adicional al contenido, se puede marcar para que los lectores de pantalla lo <strong>ignoren completamente</strong>.</li>											
+										</ul>
+									</td>
+								</tr>
+								<tr>
+									<td>
+										Organizar
+									</td>
+									<td>
+										<p>Controla la posición y el orden del gráfico respecto a otros objetos en la hoja:</p>
+										<ul class="sub-item">
+											<li><strong>Traer al frente / Enviar al fondo:</strong> Cuando hay varios objetos superpuestos (gráficos, imágenes, formas), define cuál aparece encima de los demás.</li>
+											<li><strong>Panel de selección:</strong> Muestra todos los objetos de la hoja en una lista. Permite mostrarlos, ocultarlos individualmente y cambiar su orden de apilamiento.</li>
+											<li><strong>Alinear:</strong> Alinea el gráfico respecto a la hoja (izquierda, centro, derecha, arriba, medio, abajo) o respecto a otros objetos seleccionados.</li>
+											<li><strong>Agrupar:</strong> Agrupa el gráfico con otras formas u objetos para moverlos, redimensionarlos y formatearlos como una sola unidad.</li>
+											<li><strong>Girar:</strong> Rota el gráfico 90° a la derecha o izquierda, lo voltea horizontal o verticalmente, o permite una rotación libre personalizada.</li>
+										</ul>
+									</td>
+								</tr>
+								<tr>
+									<td>
+										Tamaño
+									</td>
+									<td>
+										<p>Define las dimensiones exactas del gráfico con valores numéricos precisos:</p>
+										<ul class="sub-item">
+											<li><strong>Alto:</strong> Altura del gráfico en centímetros o pulgadas, según la configuración regional de Excel.</li>
+											<li><strong>Ancho:</strong> Anchura del gráfico en centímetros o pulgadas.</li>											
+										</ul>
+									</td>
+								</tr>																
+							</table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🔘</span> Botones flotantes</h3>
+                <div class="component-details">
+                    <p>Al seleccionar el gráfico, aparecen tres botones flotantes a su lado derecho:</p>
+                    <div class="elemento-grafico">
+                        <div class="elem-icon">➕</div>
+                        <div>
+                            <h4>Elementos del gráfico</h4>
+                            <p>Activa o desactiva elementos como título, leyenda, etiquetas de datos, ejes, líneas de cuadrícula y tabla de datos.</p>
+                        </div>
+                    </div>
+                    <div class="elemento-grafico">
+                        <div class="elem-icon">🖌️</div>
+                        <div>
+                            <h4>Estilos de gráfico</h4>
+                            <p>Cambia el estilo visual del gráfico (colores y diseño) con una vista previa en tiempo real.</p>
+                        </div>
+                    </div>
+                    <div class="elemento-grafico">
+                        <div class="elem-icon">🔽️</div>
+                        <div>
+                            <h4>Filtros del gráfico</h4>
+                            <p>Muestra u oculta series de datos o categorías específicas sin modificar los datos originales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">🔧️</span> Formato individual de elementos</h3>
+                <div class="component-details">
+                    <p>Puedes personalizar cualquier elemento del gráfico haciendo <strong>doble clic</strong> sobre él para abrir el panel de formato:</p>
+                    <ul class="sub-item">
+                        <li><strong>Clic doble en una barra/columna:</strong> Cambia color, relleno, borde, ancho de separación y efectos.</li>
+                        <li><strong>Clic doble en el eje:</strong> Ajusta mínimo, máximo, unidades, formato de número y orientación del texto.</li>
+                        <li><strong>Clic doble en etiquetas:</strong> Cambia posición, formato de número, separador y contenido mostrado.</li>
+                        <li><strong>Clic doble en la leyenda:</strong> Ajusta posición, fuente y relleno.</li>
+                    </ul>
+                    <div class="info-box">
+                        💡 También puedes hacer <strong>clic derecho</strong> sobre cualquier elemento del gráfico para acceder rápidamente a sus opciones de formato.
+                    </div>
+                </div>
+            </div>
+
+            <div class="component-card" onclick="toggleCard(this)">
+                <h3><span class="icon">📐</span> Mover y redimensionar el gráfico</h3>
+                <div class="component-details">
+                    <ul class="sub-item">
+                        <li><strong>Mover:</strong> Haz clic en el área del gráfico y arrástralo a la posición deseada.</li>
+                        <li><strong>Redimensionar:</strong> Arrastra los controladores de las esquinas o bordes.</li>
+                        <li><strong>Mover a hoja propia:</strong> Clic derecho en el gráfico → <em>Mover gráfico</em> → selecciona "Hoja nueva".</li>
+                        <li><strong>Tamaño exacto:</strong> Usa la pestaña Formato → grupo Tamaño para definir alto y ancho precisos.</li>
+                    </ul>
+                    <div class="success-box">
+                        ✅ <strong>Truco:</strong> Mantén presionada la tecla <span class="shortcut-badge">Alt</span> al arrastrar para alinear el gráfico con los bordes de las celdas.
+                    </div>
+                </div>
+            </div>
+        </div>
+                    
+        <footer>
+            <p>📚 Guía Interactiva de Excel 365</p>
+        </footer>
+    </div>
+    
+    <script>
+        function showTab(tabName) {
+            const sections = document.querySelectorAll('.content-section');
+            const buttons = document.querySelectorAll('.tab-button');
+            
+            sections.forEach(section => section.classList.remove('active'));
+            buttons.forEach(button => button.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        function toggleCard(card) {
+            card.classList.toggle('expanded');
+        }
+        
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.component-card');
+            
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    if (searchTerm.length > 2) {
+                        card.classList.add('expanded');
+                    }
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            if (searchTerm === '') {
+                cards.forEach(card => {
+                    card.style.display = 'block';
+                    card.classList.remove('expanded');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
